@@ -1,0 +1,145 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Solutions Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="flag-icon">🇵🇰</span>
+                <h1>Pakistan Solutions Hub</h1>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="nav-btn" data-tab="report">Report Issue</button>
+                <button class="nav-btn" data-tab="solutions">Solutions</button>
+                <button class="nav-btn" data-tab="about">About</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- DASHBOARD TAB -->
+            <section id="dashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Issues</h3>
+                        <p id="totalIssues">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Solutions</h3>
+                        <p id="activeSolutions">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Most Urgent</h3>
+                        <p id="mostUrgent">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Community Votes</h3>
+                        <p id="totalVotes">0</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h2>Issues by Priority</h2>
+                    <canvas id="priorityChart"></canvas>
+                </div>
+
+                <div class="issue-list">
+                    <h2>Top Issues</h2>
+                    <ul id="issueList"></ul>
+                </div>
+            </section>
+
+            <!-- REPORT TAB -->
+            <section id="report" class="tab-content">
+                <h2>Report a New Issue</h2>
+                <form id="issueForm">
+                    <div class="form-group">
+                        <label for="issueTitle">Title</label>
+                        <input type="text" id="issueTitle" required placeholder="e.g. Water shortage in Karachi">
+                    </div>
+                    <div class="form-group">
+                        <label for="issueCategory">Category</label>
+                        <select id="issueCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Infrastructure">Infrastructure</option>
+                            <option value="Education">Education</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Economy">Economy</option>
+                            <option value="Environment">Environment</option>
+                            <option value="Security">Security</option>
+                            <option value="Governance">Governance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="issueCity">City</label>
+                        <input type="text" id="issueCity" required placeholder="e.g. Lahore">
+                    </div>
+                    <div class="form-group">
+                        <label for="issueDescription">Description</label>
+                        <textarea id="issueDescription" required rows="4" placeholder="Describe the issue in detail..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="issuePriority">Priority (1-10)</label>
+                        <input type="number" id="issuePriority" min="1" max="10" value="5" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Issue</button>
+                </form>
+            </section>
+
+            <!-- SOLUTIONS TAB -->
+            <section id="solutions" class="tab-content">
+                <h2>Proposed Solutions</h2>
+                <div class="solution-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="Infrastructure">Infrastructure</button>
+                    <button class="filter-btn" data-filter="Education">Education</button>
+                    <button class="filter-btn" data-filter="Healthcare">Healthcare</button>
+                    <button class="filter-btn" data-filter="Economy">Economy</button>
+                    <button class="filter-btn" data-filter="Environment">Environment</button>
+                    <button class="filter-btn" data-filter="Security">Security</button>
+                    <button class="filter-btn" data-filter="Governance">Governance</button>
+                </div>
+                <div id="solutionsList" class="solutions-grid"></div>
+            </section>
+
+            <!-- ABOUT TAB -->
+            <section id="about" class="tab-content">
+                <h2>About Pakistan Solutions Hub</h2>
+                <div class="about-content">
+                    <p>This platform empowers Pakistani citizens to identify, prioritize, and solve community issues through collective intelligence and civic engagement.</p>
+                    <div class="mission-box">
+                        <h3>Our Mission</h3>
+                        <p>To bridge the gap between citizens and policymakers by providing data-driven insights on Pakistan's most pressing challenges.</p>
+                    </div>
+                    <div class="stats-highlights">
+                        <div class="highlight">
+                            <span class="number" id="highlightIssues">0</span>
+                            <span class="label">Issues Tracked</span>
+                        </div>
+                        <div class="highlight">
+                            <span class="number" id="highlightVotes">0</span>
+                            <span class="label">Votes Cast</span>
+                        </div>
+                        <div class="highlight">
+                            <span class="number" id="highlightSolutions">0</span>
+                            <span class="label">Solutions Proposed</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>🇵🇰 Pakistan Solutions Hub — Civic Tech for a Better Tomorrow</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
